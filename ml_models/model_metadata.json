@@ -1,0 +1,95 @@
+{
+  "fecha_entrenamiento": "2025-11-13 00:54:39",
+  "accuracy": 1.0,
+  "n_registros_train": 475,
+  "n_registros_test": 119,
+  "features": [
+    "tmms_atencion",
+    "tmms_claridad",
+    "tmms_reparacion",
+    "sentiment_score",
+    "sentiment_cambio",
+    "sentiment_media_3d",
+    "sentiment_min_3d",
+    "sentiment_deterioro_3d",
+    "longitud_mensaje",
+    "longitud_cambio",
+    "longitud_media_3d",
+    "palabras_crisis",
+    "palabras_crisis_sum_3d",
+    "sesiones_completadas",
+    "dias_sin_conectar",
+    "respuestas_cortas_consecutivas",
+    "dia"
+  ],
+  "feature_importance": [
+    {
+      "feature": "sentiment_media_3d",
+      "importance": 0.2623852509184464
+    },
+    {
+      "feature": "tmms_reparacion",
+      "importance": 0.23935953400532728
+    },
+    {
+      "feature": "sentiment_score",
+      "importance": 0.13629825296201975
+    },
+    {
+      "feature": "sentiment_min_3d",
+      "importance": 0.11254331152456125
+    },
+    {
+      "feature": "tmms_claridad",
+      "importance": 0.09145265848887976
+    },
+    {
+      "feature": "tmms_atencion",
+      "importance": 0.08327904967845016
+    },
+    {
+      "feature": "respuestas_cortas_consecutivas",
+      "importance": 0.03416556701098288
+    },
+    {
+      "feature": "sesiones_completadas",
+      "importance": 0.01701973916762385
+    },
+    {
+      "feature": "sentiment_cambio",
+      "importance": 0.0048483412307866805
+    },
+    {
+      "feature": "longitud_mensaje",
+      "importance": 0.004011005959765521
+    },
+    {
+      "feature": "palabras_crisis_sum_3d",
+      "importance": 0.0032778221804311957
+    },
+    {
+      "feature": "dia",
+      "importance": 0.003181553892366798
+    },
+    {
+      "feature": "palabras_crisis",
+      "importance": 0.0029658945268906615
+    },
+    {
+      "feature": "sentiment_deterioro_3d",
+      "importance": 0.0022661175355873147
+    },
+    {
+      "feature": "longitud_media_3d",
+      "importance": 0.0016677693523122574
+    },
+    {
+      "feature": "longitud_cambio",
+      "importance": 0.001083965726653905
+    },
+    {
+      "feature": "dias_sin_conectar",
+      "importance": 0.0001941658389143341
+    }
+  ]
+}

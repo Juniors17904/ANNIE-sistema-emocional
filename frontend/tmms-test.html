@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ANNIE - Test TMMS-24</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .header h1 {
+        color: #667eea;
+        font-size: 2.5em;
+        margin-bottom: 10px;
+      }
+
+      .header p {
+        color: #666;
+        font-size: 1.1em;
+      }
+
+      .escala {
+        display: flex;
+        justify-content: space-around;
+        background: #f8f9ff;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        border: 2px solid #667eea;
+      }
+
+      .escala-item {
+        text-align: center;
+        flex: 1;
+      }
+
+      .escala-item strong {
+        display: block;
+        color: #667eea;
+        font-size: 1.3em;
+        margin-bottom: 5px;
+      }
+
+      .escala-item span {
+        color: #666;
+        font-size: 0.9em;
+      }
+
+      .progreso-container {
+        margin-bottom: 30px;
+      }
+
+      .progreso-info {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        color: #667eea;
+        font-weight: bold;
+      }
+
+      .progreso {
+        height: 15px;
+        background: #e0e0e0;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .progreso-barra {
+        height: 100%;
+        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        border-radius: 10px;
+        width: 0%;
+        transition: width 0.3s ease;
+      }
+
+      .pregunta {
+        background: #f8f9ff;
+        padding: 25px;
+        margin-bottom: 20px;
+        border-radius: 15px;
+        border-left: 5px solid #667eea;
+        transition: transform 0.2s;
+      }
+
+      .pregunta:hover {
+        transform: translateX(5px);
+      }
+
+      .pregunta strong {
+        color: #333;
+        font-size: 1.1em;
+        display: block;
+        margin-bottom: 15px;
+      }
+
+      .opciones {
+        display: flex;
+        gap: 10px;
+        justify-content: space-between;
+      }
+
+      .opciones label {
+        flex: 1;
+        text-align: center;
+        padding: 15px 10px;
+        background: white;
+        border: 3px solid #e0e0e0;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: bold;
+        color: #666;
+      }
+
+      .opciones label:hover {
+        border-color: #667eea;
+        transform: scale(1.05);
+      }
+
+      .opciones input[type="radio"] {
+        display: none;
+      }
+
+      .opciones input[type="radio"]:checked + .opcion-content {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-color: #667eea;
+      }
+
+      .opcion-content {
+        display: block;
+        padding: 5px;
+      }
+
+      button {
+        width: 100%;
+        padding: 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 15px;
+        cursor: pointer;
+        font-size: 1.3em;
+        font-weight: bold;
+        margin-top: 30px;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+
+      button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+      }
+
+      button:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .seccion-titulo {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 15px 20px;
+        border-radius: 10px;
+        margin: 30px 0 20px 0;
+        font-size: 1.2em;
+        font-weight: bold;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .pregunta {
+        animation: fadeIn 0.5s ease;
+      }
+
+      /* ===== PANTALLA DE BIENVENIDA ===== */
+      .welcome-screen {
+        text-align: center;
+        padding: 20px;
+      }
+
+      .welcome-screen h2 {
+        color: #667eea;
+        font-size: 2em;
+        margin-bottom: 20px;
+      }
+
+      .welcome-screen .emoji {
+        font-size: 4em;
+        margin-bottom: 20px;
+      }
+
+      .welcome-info {
+        background: #f8f9ff;
+        padding: 25px;
+        border-radius: 15px;
+        margin: 20px 0;
+        text-align: left;
+        border-left: 5px solid #667eea;
+      }
+
+      .welcome-info h3 {
+        color: #667eea;
+        margin-bottom: 15px;
+        font-size: 1.3em;
+      }
+
+      .welcome-info p {
+        color: #555;
+        line-height: 1.6;
+        margin-bottom: 15px;
+        font-size: 1.05em;
+      }
+
+      .welcome-info ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+      }
+
+      .welcome-info li {
+        color: #555;
+        padding: 8px 0;
+        padding-left: 30px;
+        position: relative;
+        font-size: 1.05em;
+      }
+
+      .welcome-info li:before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: #667eea;
+        font-weight: bold;
+        font-size: 1.2em;
+      }
+
+      .time-badge {
+        display: inline-block;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 20px;
+        font-weight: bold;
+        margin: 15px 0;
+      }
+
+      .btn-start {
+        width: 100%;
+        padding: 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 15px;
+        cursor: pointer;
+        font-size: 1.3em;
+        font-weight: bold;
+        margin-top: 20px;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+
+      .btn-start:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      /* ===== RESPONSIVE PARA MÓVIL ===== */
+      @media (max-width: 768px) {
+        body {
+          padding: 10px;
+        }
+
+        .container {
+          padding: 20px;
+          border-radius: 15px;
+          position: relative;
+        }
+
+        .header h1 {
+          font-size: 1.8em;
+        }
+
+        .header p {
+          font-size: 0.95em;
+        }
+
+        /* Escala de respuestas en móvil - Hacer más compacta */
+        .escala {
+          flex-direction: column;
+          gap: 8px;
+          padding: 10px;
+        }
+
+        .escala-item {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          text-align: left;
+        }
+
+        .escala-item strong {
+          font-size: 1.1em;
+          margin-bottom: 0;
+          min-width: 25px;
+        }
+
+        .escala-item span {
+          font-size: 0.85em;
+        }
+
+        /* Preguntas más compactas */
+        .pregunta {
+          padding: 15px;
+        }
+
+        .pregunta strong {
+          font-size: 1em;
+          margin-bottom: 12px;
+        }
+
+        /* Opciones en móvil - Mantener horizontal pero más compactas */
+        .opciones {
+          gap: 5px;
+        }
+
+        .opciones label {
+          flex: 1;
+          min-width: 45px;
+          padding: 10px 3px;
+          font-size: 0.85em;
+        }
+
+        .opcion-content {
+          padding: 2px;
+        }
+
+        /* Botones más compactos */
+        button, .btn-start {
+          padding: 15px;
+          font-size: 1.1em;
+        }
+
+        .seccion-titulo {
+          font-size: 1em;
+          padding: 12px 15px;
+        }
+
+        /* Pantalla de bienvenida en móvil */
+        .welcome-screen h2 {
+          font-size: 1.5em;
+        }
+
+        .welcome-screen .emoji {
+          font-size: 3em;
+        }
+
+        .welcome-info {
+          padding: 15px;
+        }
+
+        .welcome-info h3 {
+          font-size: 1.1em;
+        }
+
+        .welcome-info p, .welcome-info li {
+          font-size: 0.95em;
+        }
+      }
+
+      /* Para pantallas muy pequeñas - Mantener horizontal */
+      @media (max-width: 480px) {
+        .opciones label {
+          padding: 8px 2px;
+          font-size: 0.8em;
+          min-width: 40px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>🧠 Test TMMS-24</h1>
+        <p>Evaluación de Inteligencia Emocional</p>
+      </div>
+
+      <!-- PANTALLA DE BIENVENIDA -->
+      <div id="welcomeScreen" class="welcome-screen">
+        <div class="emoji">🌟</div>
+        <h2>¡Bienvenido/a a ANNIE!</h2>
+
+        <div class="welcome-info">
+          <h3>💡 ¿Por qué este test?</h3>
+          <p>Annie es un sistema de apoyo emocional diseñado para <strong>ayudarte a prevenir y manejar crisis emocionales</strong>. Para ofrecerte la mejor experiencia personalizada, necesitamos conocer un poco sobre tu inteligencia emocional.</p>
+
+          <h3>📋 ¿Qué voy a hacer?</h3>
+          <p>Responderás 24 preguntas breves sobre cómo percibes y manejas tus emociones. No hay respuestas correctas o incorrectas, solo queremos conocerte mejor.</p>
+
+          <h3>✨ Beneficios para ti:</h3>
+          <ul>
+            <li>Annie personalizará las sesiones según tus necesidades emocionales</li>
+            <li>Identificaremos tus fortalezas emocionales</li>
+            <li>Te ayudaremos a desarrollar estrategias de manejo emocional efectivas</li>
+            <li>Podremos detectar y prevenir mejor las crisis emocionales</li>
+          </ul>
+
+          <div style="text-align: center;">
+            <div class="time-badge">⏱️ Tiempo estimado: 5 minutos</div>
+          </div>
+        </div>
+
+        <button class="btn-start" onclick="iniciarTest()">🚀 Comenzar Test</button>
+      </div>
+
+      <!-- CONTENIDO DEL TEST (oculto inicialmente) -->
+      <div id="testContent" class="hidden">
+        <div class="escala">
+        <div class="escala-item">
+          <strong>1</strong>
+          <span>Nada de acuerdo</span>
+        </div>
+        <div class="escala-item">
+          <strong>2</strong>
+          <span>Algo de acuerdo</span>
+        </div>
+        <div class="escala-item">
+          <strong>3</strong>
+          <span>Bastante de acuerdo</span>
+        </div>
+        <div class="escala-item">
+          <strong>4</strong>
+          <span>Muy de acuerdo</span>
+        </div>
+        <div class="escala-item">
+          <strong>5</strong>
+          <span>Totalmente de acuerdo</span>
+        </div>
+      </div>
+
+      <div class="progreso-container">
+        <div class="progreso-info">
+          <span>Progreso</span>
+          <span id="progreso-texto">0/24</span>
+        </div>
+        <div class="progreso">
+          <div class="progreso-barra" id="progreso"></div>
+        </div>
+      </div>
+
+        <form id="testForm">
+          <div id="preguntas"></div>
+          <button type="submit" id="submitBtn" disabled>
+            Completar todas las preguntas para enviar
+          </button>
+        </form>
+      </div>
+      <!-- FIN CONTENIDO DEL TEST -->
+    </div>
+
+    <script>
+      // ===== VERIFICAR SI YA COMPLETÓ EL TEST =====
+      window.addEventListener('DOMContentLoaded', async function() {
+        const userId = localStorage.getItem('user_id');
+
+        if (!userId) {
+          alert('No se encontró usuario. Redirigiendo a login...');
+          window.location.href = 'login.html';
+          return;
+        }
+
+        // Verificar si ya completó el test
+        try {
+          const response = await fetch(`/tmms/check-completed?user_id=${userId}`);
+          const data = await response.json();
+
+          if (data.test_completado) {
+            console.log('[TEST] Usuario ya completó el test, redirigiendo...');
+            // Ya completó el test, redirigir a session
+            window.location.href = 'session.html';
+            return;
+          }
+        } catch (error) {
+          console.error('[TEST] Error verificando test:', error);
+          // Si hay error, continuar mostrando el test por seguridad
+        }
+      });
+
+      // ===== FUNCIONES DE CONTROL DE PANTALLAS =====
+      function iniciarTest() {
+        document.getElementById('welcomeScreen').classList.add('hidden');
+        document.getElementById('testContent').classList.remove('hidden');
+        window.scrollTo(0, 0);
+      }
+
+      // ===== CÓDIGO ORIGINAL DEL TEST =====
+      const preguntas = [
+        // ATENCIÓN EMOCIONAL (1-8)
+        "Presto mucha atención a los sentimientos",
+        "Normalmente me preocupo mucho por lo que siento",
+        "Normalmente dedico tiempo a pensar en mis emociones",
+        "Pienso que merece la pena prestar atención a mis emociones",
+        "Dejo que mis sentimientos afecten mis pensamientos",
+        "Pienso en mi estado de ánimo constantemente",
+        "A menudo pienso en mis sentimientos",
+        "Presto mucha atención a cómo me siento",
+
+        // CLARIDAD EMOCIONAL (9-16)
+        "Tengo claros mis sentimientos",
+        "Frecuentemente puedo definir mis sentimientos",
+        "Casi siempre sé cómo me siento",
+        "Normalmente conozco mis sentimientos sobre las personas",
+        "A menudo me doy cuenta de mis sentimientos en diferentes situaciones",
+        "Siempre puedo decir cómo me siento",
+        "A veces puedo decir cuáles son mis emociones",
+        "Puedo llegar a comprender mis sentimientos",
+
+        // REPARACIÓN EMOCIONAL (17-24)
+        "Aunque a veces me siento triste, suelo tener una visión optimista",
+        "Aunque me sienta mal, procuro pensar en cosas agradables",
+        "Cuando estoy triste, pienso en todos los placeres de la vida",
+        "Intento tener pensamientos positivos aunque me sienta mal",
+        "Si doy demasiadas vueltas a las cosas, complicándolas, trato de calmarme",
+        "Me preocupo por tener un buen estado de ánimo",
+        "Tengo mucha energía cuando me siento feliz",
+        "Cuando estoy enfadado intento cambiar mi estado de ánimo",
+      ];
+
+      const secciones = [
+        { titulo: "🎯 Atención Emocional", inicio: 0, fin: 8 },
+        { titulo: "🔍 Claridad Emocional", inicio: 8, fin: 16 },
+        { titulo: "🛠️ Reparación Emocional", inicio: 16, fin: 24 },
+      ];
+
+      let seccionActual = 0;
+      let respuestas = new Array(24).fill(null);
+
+      function mostrarSeccion(index) {
+        const container = document.getElementById("preguntas");
+        const seccion = secciones[index];
+        const submitBtn = document.getElementById("submitBtn");
+
+        container.innerHTML = "";
+
+        // Título de sección
+        const seccionDiv = document.createElement("div");
+        seccionDiv.className = "seccion-titulo";
+        seccionDiv.textContent = seccion.titulo;
+        container.appendChild(seccionDiv);
+
+        // Preguntas de esta sección
+        for (let i = seccion.inicio; i < seccion.fin; i++) {
+          const div = document.createElement("div");
+          div.className = "pregunta";
+          div.innerHTML = `
+    <strong>${i + 1}. ${preguntas[i]}</strong>
+    <div class="opciones">
+        ${[1, 2, 3, 4, 5]
+          .map(
+            (valor) => `
+            <label>
+                <input type="radio" name="q${i}" value="${valor}" ${
+              respuestas[i] === valor ? "checked" : ""
+            }>
+                <span class="opcion-content">${valor}</span>
+            </label>
+        `
+          )
+          .join("")}
+    </div>
+`;
+          container.appendChild(div);
+        }
+
+        // Cambiar botón según la sección
+        if (index < 2) {
+          submitBtn.textContent = "Siguiente ➡️";
+          submitBtn.disabled = false;
+        } else {
+          submitBtn.textContent = "✅ Enviar Test";
+          submitBtn.disabled = false;
+        }
+      }
+
+      // Guardar respuestas de la sección actual
+      function guardarRespuestas() {
+        const seccion = secciones[seccionActual];
+        for (let i = seccion.inicio; i < seccion.fin; i++) {
+          const input = document.querySelector(`input[name="q${i}"]:checked`);
+          if (input) {
+            respuestas[i] = parseInt(input.value);
+          }
+        }
+      }
+
+      // Validar que todas las preguntas de la sección actual estén respondidas
+      function validarSeccionActual() {
+        const seccion = secciones[seccionActual];
+        for (let i = seccion.inicio; i < seccion.fin; i++) {
+          const input = document.querySelector(`input[name="q${i}"]:checked`);
+          if (!input) {
+            return false;
+          }
+        }
+        return true;
+      }
+
+      // Actualizar progreso
+      document.addEventListener("change", function (e) {
+        if (e.target.type === "radio") {
+          guardarRespuestas();
+          const respondidas = respuestas.filter((r) => r !== null).length;
+          const progreso = (respondidas / 24) * 100;
+          document.getElementById("progreso").style.width = progreso + "%";
+          document.getElementById("progreso-texto").textContent =
+            respondidas + "/24";
+        }
+      });
+
+      // Manejar envío del formulario
+      document
+        .getElementById("testForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          guardarRespuestas();
+
+          // Validar sección actual
+          if (!validarSeccionActual()) {
+            alert("⚠️ Por favor responde todas las preguntas de esta sección");
+            return;
+          }
+
+          // Si no es la última sección, avanzar
+          if (seccionActual < 2) {
+            seccionActual++;
+            mostrarSeccion(seccionActual);
+            window.scrollTo(0, 0);
+          } else {
+            // Última sección - enviar test
+            const userId = localStorage.getItem("user_id");
+
+            try {
+              const response = await fetch(
+                "/tmms/initial",
+                {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    user_id: userId,
+                    respuestas: respuestas,
+                  }),
+                }
+              );
+
+              const data = await response.json();
+
+              if (response.ok) {
+                alert(
+                  "✅ Test completado!\n\n" +
+                    "📊 Tus resultados:\n" +
+                    "Atención: " +
+                    data.atencion_puntaje +
+                    " puntos\n" +
+                    "Claridad: " +
+                    data.claridad_puntaje +
+                    " puntos\n" +
+                    "Reparación: " +
+                    data.reparacion_puntaje +
+                    " puntos"
+                );
+
+                setTimeout(() => {
+                  window.location.href = "session.html";
+                }, 2000);
+              } else {
+                alert("❌ Error: " + data.error);
+              }
+            } catch (error) {
+              alert("Error de conexión: " + error);
+            }
+          }
+        });
+
+      // Mostrar primera sección
+      mostrarSeccion(0);
+    </script>
+  </body>
+</html>

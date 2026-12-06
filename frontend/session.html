@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ANNIE - Encuentro</title>
+    <link rel="stylesheet" href="css/session.css" />
+  </head>
+  <body>
+    <!-- MODAL DE BIENVENIDA (DASHBOARD) -->
+    <div class="modal-overlay" id="modalBienvenida">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>👋 ¡Bienvenido de nuevo!</h2>
+          <h3 id="modalNombre">Usuario Test</h3>
+        </div>
+
+        <div class="modal-body">
+          <!-- Puntajes TMMS-24 -->
+          <div class="modal-section">
+            <p class="modal-label">📊 TU PERFIL TMMS-24 (Inicial):</p>
+            <div class="modal-stat">
+              <span>Atención:</span>
+              <div class="modal-bar">
+                <div
+                  class="modal-fill"
+                  id="modalAtencion"
+                  style="width: 0%"
+                ></div>
+              </div>
+              <span class="modal-value" id="modalAtencionVal">0/40</span>
+            </div>
+            <div class="modal-stat">
+              <span>Claridad:</span>
+              <div class="modal-bar">
+                <div
+                  class="modal-fill"
+                  id="modalClaridad"
+                  style="width: 0%"
+                ></div>
+              </div>
+              <span class="modal-value" id="modalClaridadVal">0/40</span>
+            </div>
+            <div class="modal-stat">
+              <span>Reparación:</span>
+              <div class="modal-bar">
+                <div
+                  class="modal-fill"
+                  id="modalReparacion"
+                  style="width: 0%"
+                ></div>
+              </div>
+              <span class="modal-value" id="modalReparacionVal">0/40</span>
+            </div>
+          </div>
+
+          <!-- Progreso general -->
+          <div class="modal-section">
+            <p class="modal-label">📈 PROGRESO GENERAL:</p>
+            <div class="modal-progreso">
+              <div class="modal-progreso-bar">
+                <div
+                  class="modal-progreso-fill"
+                  id="modalProgreso"
+                  style="width: 0%"
+                >
+                  0%
+                </div>
+              </div>
+              <span id="modalProgresoTexto">0/8 encuentros</span>
+            </div>
+          </div>
+
+          <!-- Encuentro actual -->
+          <div class="modal-section modal-sesion-actual">
+            <p class="modal-label">🎯 HOY:</p>
+            <h4 id="modalTituloSesion">Encuentro 1 - Atención Emocional</h4>
+            <p class="modal-descripcion" id="modalDescripcionSesion">
+              Aprenderás a identificar emociones y ubicarlas en tu cuerpo
+            </p>
+          </div>
+
+          <!-- 🔥 SELECTOR DE ENCUENTRO PARA ADMIN (solo visible para test@annie.com) -->
+          <div
+            class="modal-section hidden"
+            id="adminSelector"
+            style="
+              background-color: #f0f0f0;
+              padding: 15px;
+              border-radius: 8px;
+              border: 2px dashed #6c63ff;
+            "
+          >
+            <p class="modal-label" style="color: #6c63ff">
+              🔧 MODO DESARROLLADOR
+            </p>
+            <p style="font-size: 12px; color: #666; margin-bottom: 10px">
+              Selecciona un encuentro específico para probar:
+            </p>
+            <select
+              id="sesionSelector"
+              style="
+                width: 100%;
+                padding: 10px;
+                border-radius: 5px;
+                border: 1px solid #ccc;
+                font-size: 14px;
+              "
+            >
+              <option value="0">Usar encuentro normal (según progreso)</option>
+
+              <!-- SEMANA 1: ATENCIÓN EMOCIONAL -->
+              <option value="1">
+                Encuentro 1 - Atención: Identificar emociones básicas
+              </option>
+              <option value="2">
+                Encuentro 2 - Atención: Evaluar intensidad emocional
+              </option>
+
+              <!-- SEMANA 2: CLARIDAD EMOCIONAL -->
+              <option value="3">
+                Encuentro 3 - Claridad: Pensamiento y emoción
+              </option>
+              <option value="4">
+                Encuentro 4 - Claridad: Descubrir causa raíz (5 Por Qués)
+              </option>
+
+              <!-- SEMANA 3: REPARACIÓN EMOCIONAL -->
+              <option value="5">
+                Encuentro 5 - Reparación: Calmar emociones (respiración 4-7-8)
+              </option>
+              <option value="6">
+                Encuentro 6 - Reparación: Controlar impulsos (técnica STOP)
+              </option>
+
+              <!-- SEMANA 4: INTEGRACIÓN -->
+              <option value="7">
+                Encuentro 7 - Integración: Aplicar las 3 habilidades
+              </option>
+              <option value="8">
+                Encuentro 8 - Integración: Cierre y evaluación final
+              </option>
+
+              <!-- FUTUROS (aún no implementados) -->
+              <option value="9" disabled>Encuentro 9 - (próximamente)</option>
+              <option value="10" disabled>Encuentro 10 - (próximamente)</option>
+              <option value="11" disabled>Encuentro 11 - (próximamente)</option>
+              <option value="12" disabled>Encuentro 12 - (próximamente)</option>
+              <option value="13" disabled>Encuentro 13 - (próximamente)</option>
+              <option value="14" disabled>Encuentro 14 - (próximamente)</option>
+              <option value="15" disabled>Encuentro 15 - (próximamente)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="modal-btn" onclick="cerrarModal()">
+            🚀 Comenzar Encuentro
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL DE SESIÓN COMPLETADA -->
+    <div id="modalCompletado" class="modal-overlay hidden">
+      <div class="modal-completado">
+        <div class="completado-icono">🎉</div>
+        <h2>¡SESIÓN COMPLETADA!</h2>
+        <p class="completado-mensaje">
+          Has terminado exitosamente el<br />
+          <strong id="completadoSesion">Encuentro #1</strong>
+        </p>
+        <div class="completado-stats">
+          <div class="stat-item">
+            <div class="stat-icon">💪</div>
+            <div class="stat-text">¡Excelente trabajo!</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">📈</div>
+            <div class="stat-text" id="completadoProgreso">1/8 encuentros</div>
+          </div>
+        </div>
+        <div class="completado-recordatorio">
+          📝 <strong>Recuerda:</strong> Practica estos ejercicios durante la
+          semana
+        </div>
+        <div style="display: flex; gap: 10px; width: 100%; margin-top: 20px;">
+          <button class="btn-completado" onclick="volverAlDashboard()" style="flex: 1; background: #6c63ff;">
+            📊 Ver Dashboard
+          </button>
+          <button class="btn-completado" onclick="cerrarSesionCompleta()" style="flex: 1; background: #e74c3c;">
+            🚪 Cerrar Sesión
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL DE CONTINUAR O REINICIAR -->
+    <div id="modalContinuar" class="modal-overlay hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>🔄 Sesión en progreso</h2>
+        </div>
+
+        <div class="modal-body">
+          <p style="font-size: 16px; color: #555; margin-bottom: 20px;">
+            Tienes una sesión iniciada hace menos de una hora.
+          </p>
+          <p style="font-size: 14px; color: #777;">
+            ¿Qué deseas hacer?
+          </p>
+        </div>
+
+        <div class="modal-footer" style="display: flex; gap: 10px; flex-direction: column;">
+          <button class="modal-btn" onclick="continuarSesion()" style="background: #6c63ff;">
+            ▶️ Continuar donde lo dejé
+          </button>
+          <button class="modal-btn" onclick="reiniciarSesion()" style="background: #ff6b6b;">
+            🔄 Empezar de nuevo
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL DEL CHAT -->
+    <div class="chat-container">
+      <!-- HEADER -->
+      <div class="chat-header">
+        <div class="header-left">
+          <h1>💙 ANNIE</h1>
+          <p id="encuentro-info">
+            Encuentro 1/8 - Semana 1: Atención Emocional
+          </p>
+        </div>
+
+        <!-- BOTONES DERECHA -->
+        <div class="header-right">
+          <!-- Toggle Audio -->
+          <div
+            class="audio-toggle active"
+            id="audioToggle"
+            onclick="toggleModoAudio()"
+          >
+            <span>🎧</span>
+            <div class="toggle-switch active" id="toggleSwitch">
+              <div class="toggle-slider"></div>
+            </div>
+          </div>
+
+          <!-- Botón de Perfil -->
+          <div class="perfil-container">
+            <button class="perfil-btn" id="perfilBtn" onclick="togglePerfil()">
+              👤
+            </button>
+
+            <!-- Menú desplegable -->
+            <div class="perfil-menu hidden" id="perfilMenu">
+              <div class="perfil-header">
+                <div class="avatar">👤</div>
+                <strong id="userName">Usuario</strong>
+              </div>
+              <div class="perfil-divider"></div>
+
+              <div class="perfil-section">
+                <div class="perfil-info">
+                  <span class="info-label">📧 Email:</span>
+                  <span class="info-value" id="userEmail">cargando...</span>
+                </div>
+                <div class="perfil-info">
+                  <span class="info-label">📅 Miembro desde:</span>
+                  <span class="info-value" id="userFecha">cargando...</span>
+                </div>
+                <div class="perfil-info">
+                  <span class="info-label">📊 Progreso:</span>
+                  <span class="info-value" id="userProgreso"
+                    >0/8 encuentros</span
+                  >
+                </div>
+              </div>
+
+              <div class="perfil-divider"></div>
+
+              <div class="perfil-actions">
+                <button onclick="irDashboard()">📊 Ver Dashboard</button>
+                <button onclick="cerrarSesion()">🚪 Cerrar Sesión</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MENSAJES DEL CHAT -->
+      <div class="chat-messages" id="messages"></div>
+
+      <!-- ÁREA DE INPUT -->
+      <div class="chat-input">
+        <!-- MODO TEXTO -->
+        <div class="input-group-text hidden" id="inputText">
+          <input
+            type="text"
+            id="userInput"
+            placeholder="Escribe tu mensaje aquí..."
+          />
+          <button onclick="enviarMensaje()">Enviar</button>
+        </div>
+
+        <!-- MODO AUDIO -->
+        <div class="input-group-audio" id="inputAudio">
+          <div class="mic-container">
+            <!-- Ondas de sonido animadas -->
+            <div class="sound-wave wave-1"></div>
+            <div class="sound-wave wave-2"></div>
+            <div class="sound-wave wave-3"></div>
+
+            <button
+              class="mic-button"
+              id="micButton"
+              onmousedown="startRecording()"
+              onmouseup="stopRecording()"
+            >
+              🎤
+              <span class="mic-text" id="micText">Mantén presionado</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/session.js"></script>
+  </body>
+</html>

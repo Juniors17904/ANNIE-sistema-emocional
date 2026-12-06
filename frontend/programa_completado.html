@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programa Completado - ANNIE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 32px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .divider {
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #667eea, transparent);
+            margin: 30px 0;
+        }
+
+        .content {
+            text-align: left;
+            line-height: 1.8;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .content h2 {
+            color: #667eea;
+            margin: 20px 0 15px 0;
+            font-size: 20px;
+        }
+
+        .stats {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .stats p {
+            margin: 8px 0;
+            font-weight: 500;
+        }
+
+        .stats .highlight {
+            color: #667eea;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .herramientas {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .herramientas ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .herramientas li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .herramientas li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .mensaje-final {
+            background: linear-gradient(135deg, #667eea15, #764ba215);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 30px 0;
+            border: 2px solid #667eea40;
+        }
+
+        .mensaje-final p {
+            margin: 15px 0;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .firma {
+            text-align: right;
+            font-style: italic;
+            color: #667eea;
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        .btn-logout {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-weight: 600;
+        }
+
+        .btn-logout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-logout:active {
+            transform: translateY(0);
+        }
+
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            color: #856404;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .content {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 PROGRAMA COMPLETADO - GRACIAS</h1>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="content">
+            <p style="font-size: 18px; font-weight: 500; margin-bottom: 20px;">
+                Has finalizado las 8 sesiones del programa ANNIE.
+            </p>
+
+            <h2>TU PROGRESO FINAL:</h2>
+            <div class="stats" id="stats-container">
+                <p>• <strong>TMMS:</strong> <span class="highlight" id="tmms-inicial">--</span> → <span class="highlight" id="tmms-final">--</span> (<span id="mejora">--</span>)</p>
+                <p>• <strong>Riesgo:</strong> <span id="riesgo-inicial">--</span> → <span id="riesgo-final">--</span></p>
+            </div>
+
+            <h2>PRINCIPALES HERRAMIENTAS QUE APRENDISTE:</h2>
+            <div class="herramientas">
+                <ul>
+                    <li>Identificación y regulación emocional</li>
+                    <li>Respiración consciente y técnicas de calma</li>
+                    <li>Análisis de pensamientos y emociones</li>
+                </ul>
+            </div>
+
+            <p style="font-style: italic; margin: 20px 0;">
+                Estas herramientas son tuyas para siempre. Úsalas cuando las necesites.
+            </p>
+
+            <div class="divider"></div>
+
+            <div class="mensaje-final">
+                <p><strong>Este estudio ha concluido.</strong></p>
+                <p>No hay más sesiones disponibles.</p>
+                <p style="margin-top: 25px;">
+                    Gracias por tu participación y honestidad.
+                </p>
+                <div class="firma">
+                    Con cariño, Annie 💙
+                </div>
+            </div>
+
+            <div class="note">
+                <strong>Nota:</strong> Si necesitas apoyo profesional adicional, no dudes en buscar ayuda de un psicólogo o terapeuta.
+            </div>
+
+            <center>
+                <button class="btn-logout" onclick="cerrarSesion()">Cerrar Sesión</button>
+            </center>
+        </div>
+    </div>
+
+    <script>
+        // Obtener progreso del usuario
+        const userId = localStorage.getItem('user_id');
+
+        if (userId) {
+            fetch(`/api/tmms/progreso/${userId}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.puntajes_iniciales && data.puntajes_finales) {
+                        const tmmsInicial = data.puntajes_iniciales.atencion +
+                                          data.puntajes_iniciales.claridad +
+                                          data.puntajes_iniciales.reparacion;
+                        const tmmsFinal = data.puntajes_finales.atencion +
+                                        data.puntajes_finales.claridad +
+                                        data.puntajes_finales.reparacion;
+                        const mejora = tmmsFinal - tmmsInicial;
+                        const porcentaje = ((mejora / tmmsInicial) * 100).toFixed(1);
+
+                        document.getElementById('tmms-inicial').textContent = `${tmmsInicial}/120`;
+                        document.getElementById('tmms-final').textContent = `${tmmsFinal}/120`;
+                        document.getElementById('mejora').textContent =
+                            `${mejora > 0 ? '+' : ''}${mejora} puntos, ${mejora > 0 ? '+' : ''}${porcentaje}%`;
+                    }
+                })
+                .catch(error => {
+                    console.error('Error al cargar progreso:', error);
+                });
+        }
+
+        function cerrarSesion() {
+            localStorage.removeItem('user_id');
+            localStorage.removeItem('user_nombre');
+            window.location.href = '/login.html';
+        }
+
+        // Verificar que el usuario realmente completó todo
+        window.addEventListener('DOMContentLoaded', function() {
+            if (!userId) {
+                window.location.href = '/login.html';
+                return;
+            }
+
+            fetch(`/api/tmms/progreso/${userId}`)
+                .then(response => response.json())
+                .then(data => {
+                    // Si no completó el programa, redirigir
+                    if (!data.test_final_completado || data.sesiones_completadas < 8) {
+                        window.location.href = '/session.html';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    window.location.href = '/login.html';
+                });
+        });
+    </script>
+</body>
+</html>

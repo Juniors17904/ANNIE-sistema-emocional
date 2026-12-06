@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANNIE - Panel Admin</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛡️ ANNIE - Panel de Monitoreo</h1>
+            <div class="header-info">
+                <span id="admin-nombre">Admin</span>
+                <button onclick="window.location.href='/admin/usuarios'" class="btn-gestion-usuarios">👥 Gestión de Usuarios</button>
+                <button onclick="cerrarSesion()" class="btn-logout">Cerrar Sesión</button>
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="total-usuarios">0</div>
+                <div class="stat-label">Usuarios Activos</div>
+            </div>
+            <div class="stat-card alert-critico">
+                <div class="stat-number" id="usuarios-critico">0</div>
+                <div class="stat-label">⚠️ Riesgo Crítico</div>
+            </div>
+            <div class="stat-card alert-alto">
+                <div class="stat-number" id="usuarios-alto">0</div>
+                <div class="stat-label">⚠️ Riesgo Alto</div>
+            </div>
+            <div class="stat-card alert-moderado">
+                <div class="stat-number" id="usuarios-moderado">0</div>
+                <div class="stat-label">⚠️ Riesgo Moderado</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="usuarios-bajo">0</div>
+                <div class="stat-label">✅ Riesgo Bajo</div>
+            </div>
+        </div>
+
+        <div class="filters">
+            <button class="btn-filter active" onclick="filtrarPorRiesgo('TODOS')">Todos</button>
+            <button class="btn-filter" onclick="filtrarPorRiesgo('CRÍTICO')">Crítico</button>
+            <button class="btn-filter" onclick="filtrarPorRiesgo('ALTO')">Alto</button>
+            <button class="btn-filter" onclick="filtrarPorRiesgo('MODERADO')">Moderado</button>
+            <button class="btn-filter" onclick="filtrarPorRiesgo('BAJO')">Bajo</button>
+        </div>
+
+        <div class="table-container">
+            <table id="usuarios-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Nivel de Riesgo</th>
+                        <th>Probabilidad</th>
+                        <th>Último Mensaje</th>
+                        <th>Días Sin Conectar</th>
+                        <th>Última Actualización</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="usuarios-tbody">
+                    <tr>
+                        <td colspan="8" class="loading">Cargando datos...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Modal de detalles -->
+        <div id="modal-detalles" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="cerrarModal()">&times;</span>
+                <h2>Detalles del Usuario</h2>
+                <div id="detalles-contenido"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/admin.js"></script>
+</body>
+</html>

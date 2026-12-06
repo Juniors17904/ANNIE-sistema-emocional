@@ -1,0 +1,13 @@
+venv/
+__pycache__/
+*.pyc
+*.db
+.env
+*.pth
+
+# Ignorar modelos entrenados EXCEPTO los de ml_models
+*.pkl
+!ml_models/*.pkl
+nul
+
+!models/*.pkl
